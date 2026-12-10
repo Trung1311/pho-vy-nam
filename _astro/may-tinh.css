@@ -1,0 +1,16 @@
+/* Chỉnh riêng cho màn hình máy tính. Gắn ngay sau hieu-ung.css ở mọi trang. Điện thoại không bị ảnh hưởng. */
+
+/* Khóa học: ý cuối nằm lẻ một mình thì đặt giữa hàng */
+@media (min-width: 768px) {
+  ol.chu-deu.grid > li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - .5rem) }
+}
+
+@media (min-width: 1024px) {
+  /* Về chúng tôi: các thẻ thế hệ rộng hơn, đỡ trống 2 bên */
+  .dong-thoi-gian { max-width: 72rem }
+
+  /* Liên hệ: 5 thẻ dưới số điện thoại chia 3 + 2, hàng dưới giãn đủ bề ngang */
+  .lien-he-luoi { grid-template-columns: repeat(6, minmax(0, 1fr)) }
+  .lien-he-luoi > * { grid-column: span 2 }
+  .lien-he-luoi > :nth-last-child(-n+2) { grid-column: span 3 }
+}
